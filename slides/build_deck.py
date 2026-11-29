@@ -199,25 +199,32 @@ def fig_session(f: dict) -> str:
 
 def fig_flow() -> str:
     """Slide 3: client, resolver, attacker's name server, with a payload that travels out and back."""
-    w, h = 1144, 200
+    w, h = 1144, 236
+    # The resolver path is how a tunnel normally travels (dimmed); the red route is what our capture shows:
+    # the client queried the tunnel server directly (dns.log: 10.0.2.30 to 10.0.2.20, no resolver in between).
     nodes = [(0, "Infected client", "10.0.2.30, runs iodine", ""),
-             (432, "Trusted resolver", "relays any name it is asked", ""),
+             (432, "Trusted resolver", "relays any name it is asked", " dim"),
              (864, "Attacker's name server", "answers for pirate.sea", " hot")]
     out = [f'<svg class="fig" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
-           f'aria-label="A DNS query travels from the client through the resolver to the attacker and back">',
+           f'aria-label="Normally a DNS query goes through the resolver; in our capture the client queried the '
+           f'attacker server directly">',
            '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" '
-           'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arr-h"/></marker></defs>']
+           'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arr-h"/></marker>'
+           '<marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" '
+           'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arr-r"/></marker></defs>']
     for gx in (280, 712):
-        out.append(f'<line class="link" x1="{gx + 10}" x2="{gx + 142}" y1="82" y2="82" marker-end="url(#arr)"/>'
-                   f'<line class="link" x1="{gx + 142}" x2="{gx + 10}" y1="122" y2="122" marker-end="url(#arr)"/>')
+        out.append(f'<line class="link dim" x1="{gx + 10}" x2="{gx + 142}" y1="82" y2="82" marker-end="url(#arr)"/>'
+                   f'<line class="link dim" x1="{gx + 142}" x2="{gx + 10}" y1="122" y2="122" marker-end="url(#arr)"/>')
+    out.append('<path class="flow-direct" d="M140 164 V208 H1004 V166" marker-end="url(#arr-r)"/>')
     out.append('<circle class="payload" r="9" cx="0" cy="0"/>')
     for x, title, sub, hot in nodes:
         out.append(f'<g class="node{hot}"><rect x="{x}" y="46" width="280" height="112" rx="14"/>'
                    f'<text class="node-t" x="{x + 24}" y="96">{title}</text>'
                    f'<text class="node-s" x="{x + 24}" y="126">{sub}</text></g>')
-    out.append('<text class="an-s" x="572" y="26" text-anchor="middle">out: the data rides inside the query name'
-               '</text><text class="an-s" x="572" y="190" text-anchor="middle">back: the data rides inside the '
-               'answer</text></svg>')
+    out.append('<text class="an-s dim" x="572" y="26" text-anchor="middle">normally: the data rides inside the '
+               'query name, via the resolver</text>'
+               '<text class="an-t" x="572" y="192" text-anchor="middle">our capture: straight to the server, '
+               'no resolver</text></svg>')
     return "".join(out)
 
 
@@ -562,7 +569,10 @@ mark{background:none;color:inherit;font-weight:700}
 .note{font-size:21px;margin-top:6px}
 /* slide 3 */
 .link{stroke:var(--grey);stroke-width:2}
+.link.dim,.node.dim,.an-s.dim{opacity:.4}
+.flow-direct{fill:none;stroke:var(--red);stroke-width:3.5;stroke-linejoin:round}
 .arr-h{fill:var(--grey)}
+.arr-r{fill:var(--red)}
 .node rect{fill:var(--tint);stroke:var(--rule);stroke-width:1.5}
 .node-t{font-size:21px;font-weight:700;fill:var(--ink)}
 .node-s{font-size:19px;font-weight:500;fill:var(--muted)}
@@ -678,9 +688,11 @@ border-bottom:3px solid var(--rule);padding-bottom:8px;line-height:1.2}
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes pop{from{opacity:0}}
 @keyframes shell{from{opacity:0;transform:scale(.94)}}
-@keyframes trip{0%{opacity:0;transform:translate(290px,82px)}6%{opacity:1}
-46%{transform:translate(1004px,82px)}52%{transform:translate(1004px,122px)}
-94%{opacity:1}100%{opacity:0;transform:translate(290px,122px)}}
+@keyframes trip{0%{opacity:0;transform:translate(140px,164px)}5%{opacity:1}
+10%{transform:translate(140px,208px)}40%{transform:translate(1004px,208px)}
+48%{transform:translate(1004px,166px)}52%{transform:translate(1004px,166px)}
+60%{transform:translate(1004px,208px)}90%{transform:translate(140px,208px)}
+95%{opacity:1}100%{opacity:0;transform:translate(140px,164px)}}
 .slide.is-active .rv{animation:rise .42s var(--ease) backwards;animation-delay:calc(var(--i,0)*50ms)}
 .slide.is-active .grow-y{animation:growY .9s var(--ease) backwards;transform-box:fill-box;transform-origin:50% 100%}
 .slide.is-active .grow-x{animation:growX .9s var(--ease) backwards;transform-box:fill-box;transform-origin:0 50%}
@@ -803,8 +815,7 @@ def build() -> str:
                    'to the server that owns the domain.</p></div>'
                    '<div class="card rv" style="--i:5"><h2>Never cached</h2><p>A repeated name never reaches the '
                    'attacker, so every query needs a new name.</p></div></div>',
-                   'How a tunnel normally travels. In our capture the client reached the tunnel server directly, '
-                   'on the same network segment.'))
+                   'Grey: the normal path. Red: our capture, straight to the tunnel server on the same segment.'))
 
     s.append(slide(4, "Discovery", "One domain gives itself away",
                    f'<div class="cols">{fig_unique(f)}<ul class="points">'
