@@ -1014,11 +1014,22 @@ def build() -> str:
                    'repeated.</p></div></div>',
                    'Each dot is one test query. Red: tunnel. Grey: normal. One seed. Report sections 3.3.4 and 3.4.3.'))
 
-    # 19: limits
+    # 19: mitigation
+    s.append(slide(19, "Mitigation", "Make DNS leave through one door",
+                   fig_choke() + '<div class="cards" style="margin-top:14px">'
+                   '<div class="card rv" style="--i:4"><h2>Prevention</h2><p>Only the resolver may send DNS out. '
+                   'Refuse or flag NULL records, cap unique names per client.</p></div>'
+                   '<div class="card rv" style="--i:5"><h2>Detection</h2><p>Run the detector on resolver logs, plus '
+                   'cheap rules such as NULL queries.</p></div>'
+                   '<div class="card rv" style="--i:6"><h2>Response</h2><p>Isolate the client, keep the logs, then '
+                   'decode the tunnel to see what went through.</p></div></div>',
+                   'MITRE mitigations M1037 and M1031. Report section 4.'))
+
+    # 20: limits
     rec, fpr, prev = 0.9865, 0.0021, 0.001
     prec_rare = rec * prev / (rec * prev + fpr * (1 - prev))
     assert 0.315 < prec_rare < 0.325, prec_rare
-    s.append(slide(19, "Limits", "What the numbers do not prove",
+    s.append(slide(20, "Limits", "What the numbers do not prove",
                    '<div class="vs"><div class="side rec rv" style="--i:2"><h2>Holds up</h2><p class="lbl">Tested</p><ul>'
                    '<li>The same result on ten random seeds</li>'
                    f'<li>A tunnel 60 times slower: <mark>{SLOW_TUNNEL_RECALL}%</mark> still found</li>'
@@ -1033,17 +1044,6 @@ def build() -> str:
                    f'<mark>{STRESS_INCIDENTS[1]}</mark></li></ul></div></div>'
                    '<p class="callout rv" style="--i:4"><b>A retrospective benchmark, not an independent validation.</b> '
                    'Real traffic would need new data.</p>'))
-
-    # 20: mitigation
-    s.append(slide(20, "Mitigation", "Make DNS leave through one door",
-                   fig_choke() + '<div class="cards" style="margin-top:14px">'
-                   '<div class="card rv" style="--i:4"><h2>Prevention</h2><p>Only the resolver may send DNS out. '
-                   'Refuse or flag NULL records, cap unique names per client.</p></div>'
-                   '<div class="card rv" style="--i:5"><h2>Detection</h2><p>Run the detector on resolver logs, plus '
-                   'cheap rules such as NULL queries.</p></div>'
-                   '<div class="card rv" style="--i:6"><h2>Response</h2><p>Isolate the client, keep the logs, then '
-                   'decode the tunnel to see what went through.</p></div></div>',
-                   'MITRE mitigations M1037 and M1031. Report section 4.'))
 
     # 21: conclusion
     s.append(slide(21, "Conclusion", "What we take away",
