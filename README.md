@@ -2,7 +2,7 @@
 
 Group 3 final project: find the malicious traffic in a DNS capture with a data science technique, write a threat report and present it.
 
-- **Case:** Case 1, DNS tunnelling (see `docs/Case and technique.md`)
+- **Case:** Case 1, DNS tunnelling
 - **Technique:** Isolation Forest
 - **Due:** 5 Dec 2026, 23:59 (one zip: report PDF, slides, code)
 - **Brief and grading criteria:** `assignment/Assignment brief.md`
@@ -56,7 +56,6 @@ python tests/test_variants.py
 | `tests/` | Tests for every module in `src/` |
 | `notebooks/` | `01_discovery` (labels, the two bursts), `02_baseline` (normal traffic), `03_features`, `04_results` (main result, rule baselines, incidents, stress tests), `05_evaluation_and_alternatives` (chronological split, windows, thresholds, errors). Figures in `notebooks/figures/` |
 | `slides/` | `Group 3 Presentation.pdf` (submitted) and `.html` (with click steps), built by `build_deck.py` from `results.json` |
-| `docs/` | Working notes: case and technique choice, task division, investigation log, baseline findings, data dictionary, feature engineering overview. `docs/overview/` holds an early overview with the 60-second setup; the report is the final reference |
 
 ## The report
 
