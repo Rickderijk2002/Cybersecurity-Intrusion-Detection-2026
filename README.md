@@ -5,7 +5,6 @@ Group 3 final project: find the malicious traffic in a DNS capture with a data s
 - **Case:** Case 1, DNS tunnelling
 - **Technique:** Isolation Forest
 - **Due:** 5 Dec 2026, 23:59 (one zip: report PDF, slides, code)
-- **Brief and grading criteria:** `assignment/Assignment brief.md`
 
 ## Final configuration (as in the report)
 
@@ -50,7 +49,6 @@ python tests/test_variants.py
 
 | Path | What lives there |
 |---|---|
-| `assignment/` | The Canvas brief and rubric, copied verbatim |
 | `data/raw/` | PCAP and `dns.log`. **Git-ignored**, download from Canvas |
 | `src/` | Data preparation (`prepare.py`), features (`features.py`), stress-test variants (`variants.py`), Isolation Forest detector (`detector.py`), evaluation helpers (`evaluation.py`), rule baselines (`baselines.py`), incident grouping (`incidents.py`), figures (`plots.py`) |
 | `tests/` | Tests for every module in `src/` |
