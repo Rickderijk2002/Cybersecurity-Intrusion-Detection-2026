@@ -1,7 +1,7 @@
 """Acceptance checks for src/prepare.py. Run with `python tests/test_prepare.py` or `pytest tests`.
 
 Needs data/raw/dns.log and data/labels.csv. The expected numbers were verified in the discovery and
-baseline notebooks (docs/handoff-2026-11-10-1230.md, docs/Baseline findings.md).
+baseline notebooks.
 """
 import sys
 from pathlib import Path

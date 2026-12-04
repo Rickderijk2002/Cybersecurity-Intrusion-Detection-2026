@@ -6,7 +6,7 @@
     python main.py --session second --cut "2023-01-07 18:20:00"
     python main.py --tests                          # run the acceptance tests after the pipeline
 
-Outputs (data/processed/, see docs/data_dictionary.md):
+Outputs (data/processed/):
     prepared.csv, prepared_<session>.csv     one row per query with the derived columns, to inspect
     features.csv, features_<session>_<w>s.csv   the feature matrix the models use
 """
